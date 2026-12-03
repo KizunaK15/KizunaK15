@@ -21,7 +21,7 @@ jobs:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+            dist/github-contribution-grid-snake-dark.svg?color_snake=#FF2D55&color_dots=#1A0710,#4A0F24,#8A1535,#C81E45,#FF2D55
 
       - name: Push ke branch output
         uses: crazy-max/ghaction-github-pages@v3.1.0
