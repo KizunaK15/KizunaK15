@@ -8,11 +8,11 @@
   <a href="mailto:setyawan.ajiprima@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
 </p>
 
-Saya merancang arsitektur kontrol sistem tertanam, navigasi robotika otonom berbasis ROS 2, dan integrasi telemetri perangkat keras ke antarmuka perangkat lunak.
+Saya mengembangkan sistem embedded dan robotika otonom—mulai dari firmware dan integrasi ROS 2 hingga telemetri perangkat keras.
 
-### Fokus Pengembangan Saat Ini
-* **RAMABOT V3:** Pengembangan robot bergerak otonom medis menggunakan NVIDIA Jetson Xavier NX, ROS 2 Humble, SLAM Toolbox, serta sistem telemetri medis BLE GATT pada ESP32-C3 dan M5Stack.
-* **Riset & Rekayasa:** Pemrosesan sinyal sensor real-time, kontrol aktuator presisi, dan sistem pemantauan industri berbasis IoT dan MQTT.
+### Fokus Saat Ini
+* **RAMABOT V3:** Robot medis otonom berbasis NVIDIA Jetson Xavier NX dan ROS 2 Humble, dengan SLAM Toolbox serta telemetri medis BLE GATT melalui ESP32-C3 dan M5Stack.
+* **Riset & Rekayasa:** Pemrosesan sinyal sensor real-time, kontrol aktuator presisi, dan pemantauan industri berbasis IoT dan MQTT.
 
 ---
 
@@ -26,18 +26,18 @@ Saya merancang arsitektur kontrol sistem tertanam, navigasi robotika otonom berb
 
 ---
 
-### Proyek & Rekayasa Pilihan
-* **RAMABOT V3 Autonomous System:** Arsitektur navigasi SLAM dan pengambilan data telemetri medis nirkabel (BLE) secara langsung.
+### Proyek Pilihan
+* **RAMABOT V3:** Navigasi otonom berbasis SLAM dan akuisisi telemetri medis nirkabel melalui BLE.
 * **Revitalisasi Aktuator Linear ED-4270M:** Kontrol servo AC Mitsubishi MR-J2S-10A berbasis ESP32 dengan metode peredam getaran *Zero Vibration Derivative* (ZVD).
-* **Industrial OEE Monitoring System:** Akuisisi data mesin produksi menggunakan ESP32, server lokal Orange Pi, broker Mosquitto MQTT, Node-RED, dan SQLite.
-* **PRIME SmartHand Gloves:** Sarung tangan rehabilitasi pasca-stroke berbasis IoT untuk pemantauan gerak jari secara real-time.
+* **Industrial OEE Monitoring System:** Pemantauan mesin produksi menggunakan ESP32, Orange Pi, Mosquitto MQTT, Node-RED, dan SQLite.
+* **PRIME SmartHand Gloves:** Sarung tangan rehabilitasi pasca-stroke berbasis IoT untuk memantau gerak jari secara real-time.
 
 ---
 
 ### Aktivitas GitHub
 
 <div align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=KizunaK15&show_icons=true&theme=github_dark&hide_border=true&bg_color=0D1117&title_color=58A6FF&icon_color=58A6FF&text_color=C9D1D9&count_private=true" alt="Statistik GitHub" />
+  <img height="165" src="https://github-readme-stats.vercel.app/api?username=KizunaK15&show_icons=true&theme=github_dark&hide_border=true&bg_color=0D1117&title_color=58A6FF&icon_color=58A6FF&text_color=C9D1D9" alt="Statistik GitHub" />
   <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=KizunaK15&layout=compact&theme=github_dark&hide_border=true&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9&langs_count=6" alt="Bahasa Pemrograman Utama" />
 </div>
 
