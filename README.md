@@ -10,8 +10,8 @@
 
 <p align="center"><i>“Setiap mesin patuh pada arsiteknya.”</i></p>
 
-Saya mengembangkan sistem embedded dan robotika otonom, mulai dari firmware dan integrasi ROS 2 hingga telemetri perangkat keras.
-Mahasiswa D4 Teknologi Rekayasa Elektronika, Politeknik Negeri Semarang.
+Saya mengembangkan **sistem embedded, robotika otonom, dan komputasi *edge*** — mulai dari firmware mikrokontroler, kendali PID dual-loop, hingga integrasi **ROS 2 Humble / Nav2** pada **NVIDIA Jetson Xavier NX**.  
+Mahasiswa D4 Teknologi Rekayasa Elektronika, Politeknik Negeri Semarang · Peraih **Silver Medal IIIEX 2025**.
 
 <div align="center"><img src="assets/divider.svg" width="100%" alt="" /></div>
 
@@ -21,19 +21,18 @@ Mahasiswa D4 Teknologi Rekayasa Elektronika, Politeknik Negeri Semarang.
 <tr>
 <td width="50%" valign="top">
 
-### 🎯 Fokus Saat Ini
+### 🎯 Fokus Utama · RAMABOT V3
 
-* **RAMABOT V3:** Robot medis otonom berbasis NVIDIA Jetson Xavier NX dan ROS 2 Humble, dengan SLAM Toolbox, navigasi Nav2, dan *person-following* RGB-D (Intel RealSense D435).
-* **Telemetri medis nirkabel:** Akuisisi data BLE GATT melalui ESP32-C3 dan M5Stack.
+* **Navigasi Otonom Dual-LiDAR (2D vs. 4D):** Evaluasi komparatif **RPLIDAR A2M8 (2D AMCL + Navfn)** melawan **Unitree L1 (4D C++ ICP 3D `pcl_3d_localizer` + SmacPlanner2D)** pada **NVIDIA Jetson Xavier NX (`MODE_15W_6CORE`)** & ROS 2 Humble.
+* **Penghindaran Rintangan Dinamis & Web HUD:** Optimasi `DWB` 12 Hz + sinkronisasi 1:1 `velocity_smoother` + proyeksi 3D `ObstacleLayer` dengan **Web Dashboard HTTPS `:8080`** & akuisisi otomatis `CSV/rosbag2`.
 
 </td>
 <td width="50%" valign="top">
 
 ### 🧪 Laboratorium · Riset & Rekayasa
 
-* Pemrosesan sinyal sensor *real-time* dan kontrol aktuator presisi.
-* Pemantauan industri berbasis IoT dan MQTT.
-* Studi komparatif penempatan LiDAR 2D (RPLIDAR A2M8) dan 4D (Unitree L1) untuk navigasi dalam ruangan.
+* **Studi Ablasi & Statistika Inferensial:** Validasi *Shapiro-Wilk*, *Welch's t-test*, *Mann-Whitney U*, dan *Cohen's d* pada 70+ *run* lapangan & 127 `rosbag2` (menuju manuskrip **JRM — Scopus**).
+* **Embedded & Kendali Presisi:** ESP32/M5Stack PID dual-loop + fusi IMU MPU6886, driver motor BTS7960 24V, dan telemetri IoT/MQTT/BLE GATT.
 
 </td>
 </tr>
@@ -41,36 +40,48 @@ Mahasiswa D4 Teknologi Rekayasa Elektronika, Politeknik Negeri Semarang.
 
 <div align="center"><img src="assets/divider.svg" width="100%" alt="" /></div>
 
-## 🧠 Markas Komando · Arsitektur RAMABOT V3
+## 🧠 Markas Komando · Arsitektur Dual-LiDAR RAMABOT V3
 
 <details open>
-<summary><b>Klik untuk menutup / membuka diagram</b></summary>
+<summary><b>Klik untuk menutup / membuka diagram arsitektur produksi (komit <code>04a8388</code>)</b></summary>
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"darkMode": true, "background": "#0A0508", "primaryColor": "#1A0710", "primaryTextColor": "#F4E9EC", "primaryBorderColor": "#FF2D55", "lineColor": "#A78BFA", "secondaryColor": "#12080C", "tertiaryColor": "#12080C", "clusterBkg": "#12080C", "clusterBorder": "#7C3AED", "edgeLabelBackground": "#0A0508", "fontFamily": "ui-monospace, Menlo, Consolas, monospace"}}}%%
 flowchart LR
-    subgraph SENS["📡 Sensor"]
-        L["RPLIDAR A2M8"]
-        C["Intel RealSense D435"]
-        B["Perangkat medis BLE<br/>SpO₂ · suhu · tensimeter"]
+    subgraph SENS["📡 Dual-LiDAR & Filter"]
+        L2["RPLIDAR A2M8 (2D)"] --> BF["scan_body_filter.py<br/>Body Crop + Gravity Tilt + ZUPT"]
+        L4["Unitree L1 (4D + IMU)"] --> BF
     end
-    subgraph EDGE["🧠 Edge — Jetson Xavier NX · ROS 2 Humble"]
-        S["SLAM Toolbox"] --> N["Nav2"]
-        V["Vision RGB-D<br/>person-following"] --> N
-        H["Akuisisi telemetri medis"]
+    subgraph EDGE["🧠 Edge — Jetson Xavier NX (15W 6-Core) · ROS 2 Humble"]
+        BF --> LOC2["Mode 2D: AMCL<br/>6000 particles · Navfn A*"]
+        BF --> LOC4["Mode 4D: pcl_3d_localizer<br/>C++ ICP 3D · SmacPlanner2D"]
+        LOC2 --> NAV["Nav2 Controller<br/>DWB 12 Hz + Synced velocity_smoother<br/>3D Projected ObstacleLayer"]
+        LOC4 --> NAV
     end
-    subgraph MCU["⚙️ Low-level"]
-        M["M5Stack Core Grey (ESP32)<br/>PID · IMU · encoder"] --> D["Motor DC + BTS7960"]
+    subgraph MCU["⚙️ Low-Level Real-Time"]
+        M["M5Stack Core Grey (ESP32)<br/>PID Dual-Loop · MPU6886 · Encoder"] --> D["Motor DC PG-45 + BTS7960 24V"]
     end
-    G["Gateway BLE GATT<br/>ESP32-C3 · M5Stack"]
-    F["Foxglove · Web Dashboard"]
-    L --> S
-    C --> V
-    B -.-> G
-    G -->|"telemetri"| H
-    N -->|"/cmd_vel"| M
-    N -.-> F
+    UI["HTTPS Dashboard :8080<br/>Foxglove · Experiment Logger"]
+    NAV -->|"/cmd_vel"| M
+    M -->|"/odom (115200 bps)"| EDGE
+    EDGE -.-> UI
 ```
+
+</details>
+
+<details>
+<summary><b>📊 Klik untuk melihat ringkasan Benchmark Riset RAMABOT V3 (2D vs. 4D & Ablasi S5)</b></summary>
+
+<br/>
+
+| Dimensi Evaluasi | Mode 2D (`RPLIDAR A2M8`) | Mode 4D (`Unitree L1` Teroptimasi) | Bukti Statistik (`α = 0.05`) |
+| :--- | :---: | :---: | :--- |
+| **Success Rate (S1–S5)** | **100%** (35/35) | **100%** (35/35) | Keandalan penuh di koridor multi-ruangan |
+| **Waktu Tempuh Koridor (S2 / S4)** | `76.03 s` / `65.35 s` | **`57.32 s` (−24.6%)** / **`48.72 s` (−25.4%)** | Welch *t-test* `p = 0.0041` / `p = 0.0091` (`**`) |
+| **Akurasi Koridor Panjang (S4)** | `0.148 ± 0.050 m` | **`0.079 ± 0.019 m` (−46.8%)** | Welch *t-test* `p = 0.0325`, Cohen's `d = -1.84` (`*`) |
+| **Ablasi Rintangan Dinamis (S5)** | *4D Pra-Opt:* `2.414 m/s³` | ***4D Pasca-Opt:* `1.621 m/s³` (−32.8% Jerk)** | Welch *t-test* `p = 0.0021`, Cohen's `d = -2.99` (`**`) |
+| **CPU Localizer (Jetson 15W)** | `34.30 ± 4.01%` (AMCL) | **`33.52 ± 4.17%` (C++ ICP 3D)** | Paritas komputasi (`p = 0.2990`, ns) |
+| **Daya & Suhu SoC (`NAV`, N=60)** | `7.44 W` · `47.0 °C` | **`7.50 W` (+0.7%) · `45.2 °C`** | Stabil tanpa *thermal throttling* (`GR3D = 0%`) |
 
 </details>
 
@@ -88,10 +99,10 @@ flowchart LR
 
 | Proyek | Ringkasan | Teknologi | Tautan |
 | :--- | :--- | :--- | :--- |
-| **RAMABOT V3** | Robot medis otonom: navigasi SLAM + Nav2, *person-following* RGB-D, dan telemetri medis BLE | ROS 2 · Jetson · ESP32 · Nav2 | [Repo utama](https://github.com/KizunaK15/Ramabot_V3) · [Nav2](https://github.com/KizunaK15/Ramabot_V3_Implementation_Nav2) · [Vision](https://github.com/KizunaK15/Ramabot_V3_Implementation_Vision) |
-| **Revitalisasi Aktuator Linear ED-4270M** | Kontrol servo AC Mitsubishi MR-J2S-10A berbasis ESP32 dengan peredam getaran *Zero Vibration Derivative* (ZVD) | ESP32 · Servo AC · ZVD | [Portofolio](https://portofolioprima.vercel.app/) |
-| **Industrial OEE Monitoring System** | Pemantauan mesin produksi secara *real-time* | ESP32 · Orange Pi · Mosquitto MQTT · Node-RED · SQLite | [Portofolio](https://portofolioprima.vercel.app/) |
-| **PRIME SmartHand Gloves** | Sarung tangan rehabilitasi pasca-stroke berbasis IoT untuk memantau gerak jari secara *real-time* | ESP32-S3 · LVGL | [Portofolio](https://portofolioprima.vercel.app/) |
+| **RAMABOT V3 — Dual-LiDAR 2D vs. 4D** | Navigasi otonom indoor: perbandingan RPLIDAR A2M8 vs. Unitree L1, C++ ICP 3D, studi ablasi S5 (−32.8% jerk), & benchmark edge Jetson Xavier NX | ROS 2 · Nav2 · C++ PCL · Jetson · ESP32 | [Dual-LiDAR Nav](https://github.com/KizunaK15/Ramabot_V3_Dual_LiDAR_Nav/tree/jetson-4d-optimized) · [Nav2](https://github.com/KizunaK15/Ramabot_V3_Implementation_Nav2) · [Detail](https://portofolioprima.vercel.app/projects/ramabot-v3-dual-lidar) |
+| **PRIME SmartHand Gloves** | Sarung tangan rehabilitasi pasca-stroke berbasis IoT (*real-time* web sync + notifikasi WhatsApp API) — **Silver Medal IIIEX 2025** | ESP32-S3 · LVGL · Firebase · REST API | [Portofolio](https://portofolioprima.vercel.app/projects/post-stroke-smart-hand) |
+| **Revitalisasi Aktuator Linear ED-4270M** | Kontrol posisi servo AC Mitsubishi MR-J2S-10A berbasis ESP32 dengan peredam getaran *Zero Vibration Derivative* (ZVD) | ESP32 · Servo AC · ZVD | [Portofolio](https://portofolioprima.vercel.app/projects/ac-servo-mrj2s) |
+| **Industrial OEE Monitoring System** | Pemantauan efektivitas mesin produksi secara *real-time* di lantai pabrik | ESP32 · Orange Pi · MQTT · Node-RED · SQLite | [Portofolio](https://portofolioprima.vercel.app/) |
 
 <div align="center"><img src="assets/divider.svg" width="100%" alt="" /></div>
 
@@ -120,7 +131,7 @@ flowchart LR
 
 ## 🤝 Tawaran Aliansi · Mari Terhubung
 
-Terbuka untuk diskusi dan kolaborasi di bidang embedded, robotika, dan IoT.
+Terbuka untuk diskusi, riset, dan kolaborasi di bidang **embedded systems, robotika otonom (ROS 2), dan edge AI**.
 
 <a href="https://portofolioprima.vercel.app/"><img src="assets/btn-portfolio.svg" height="36" alt="Portofolio" /></a>
 <a href="https://www.linkedin.com/in/primaajisetyawan"><img src="assets/btn-linkedin.svg" height="36" alt="LinkedIn" /></a>
