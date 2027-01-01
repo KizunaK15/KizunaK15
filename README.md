@@ -103,6 +103,7 @@ flowchart LR
 | **PRIME SmartHand Gloves** | Sarung tangan rehabilitasi pasca-stroke berbasis IoT (*real-time* web sync + notifikasi WhatsApp API) — **Silver Medal IIIEX 2025** | ESP32-S3 · LVGL · Firebase · REST API | [Portofolio](https://portofolioprima.vercel.app/projects/post-stroke-smart-hand) |
 | **Revitalisasi Aktuator Linear ED-4270M** | Kontrol posisi servo AC Mitsubishi MR-J2S-10A berbasis ESP32 dengan peredam getaran *Zero Vibration Derivative* (ZVD) | ESP32 · Servo AC · ZVD | [Portofolio](https://portofolioprima.vercel.app/projects/ac-servo-mrj2s) |
 | **Industrial OEE Monitoring System** | Pemantauan efektivitas mesin produksi secara *real-time* di lantai pabrik | ESP32 · Orange Pi · MQTT · Node-RED · SQLite | [Portofolio](https://portofolioprima.vercel.app/) |
+| **DailyInThisEconomy (v0.2.0)** | Pelacak keuangan Android *offline-first* dengan OCR struk/QRIS, enkripsi autentikasi lokal (PIN/biometrik), CRUD akun fleksibel Bank/E-Wallet, & sinkronisasi CSV GitHub | React Native · Expo · TypeScript · SQLite | [GitHub](https://github.com/KizunaK15/ExpoGoFinanceTracker) |
 
 <div align="center"><img src="assets/divider.svg" width="100%" alt="" /></div>
 
